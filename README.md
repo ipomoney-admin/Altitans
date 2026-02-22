@@ -101,7 +101,7 @@ yarn dev
 ### Environment Setup
 
 Your website is currently running at:
-**https://sebi-research-hub.preview.emergentagent.com**
+**https://regulatory-vault-1.preview.emergentagent.com**
 
 To deploy to your domain (altitans.com), you have several hosting options:
 

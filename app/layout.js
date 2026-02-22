@@ -35,11 +35,6 @@ export default function RootLayout({ children }) {
         <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
       </head>
       <body className="antialiased" style={{ fontFamily: 'Inter, sans-serif' }}>
-        <style jsx global>{`
-          h1, h2, h3, h4, h5, h6 {
-            font-family: 'Outfit', sans-serif;
-          }
-        `}</style>
         {children}
       </body>
     </html>

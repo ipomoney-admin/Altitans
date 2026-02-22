@@ -1,21 +1,16 @@
 import './globals.css'
 
 export const metadata = {
-  title: 'ALTITANS - Precision in Motion. Engineered Alpha.',
-  description: 'Institutional-grade research by Sahib Singh Hora. SEBI Registered Research Analyst (INH0000XXXXX). We don\'t predict the market; we calculate it.',
-  keywords: 'SEBI Research Analyst, Options Trading, Index Options, Stock Market Research, Titan Framework, Sahib Singh Hora, ALTITANS, Engineered Alpha',
+  title: 'ALTITANS - Institutional Financial Intelligence Terminal',
+  description: 'Retail Was Never Meant To Be Blind. SEBI Registered Research Analyst providing institutional-grade financial intelligence. Precision in Motion. Engineered Alpha.',
+  keywords: 'SEBI Research Analyst, Institutional Intelligence, Options Trading, Financial Terminal, Risk Framework, Sahib Singh Hora, ALTITANS',
   author: 'Sahib Singh Hora',
   openGraph: {
-    title: 'ALTITANS - Engineered Alpha',
-    description: 'Precision in Motion. Institutional-grade research for elite investors.',
+    title: 'ALTITANS - Institutional Intelligence Terminal',
+    description: 'Retail Was Never Meant To Be Blind. Precision in Motion. Engineered Alpha.',
     type: 'website',
     locale: 'en_IN',
     siteName: 'ALTITANS'
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'ALTITANS - Engineered Alpha',
-    description: 'Precision in Motion. Institutional-grade research.'
   },
   robots: {
     index: true,
@@ -32,7 +27,7 @@ export default function RootLayout({ children }) {
         <link rel="canonical" href="https://altitans.com" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
       </head>
       <body className="antialiased" style={{ fontFamily: 'Inter, sans-serif' }}>
         {children}

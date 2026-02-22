@@ -60,29 +60,29 @@ const Header = ({ currentPage, navigate }) => {
   ]
 
   return (
-    <header className="sticky top-0 z-50 bg-slate-950/95 backdrop-blur-sm border-b border-amber-900/20">
+    <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-indigo-100 shadow-sm">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
           <button onClick={() => navigate('home')} className="flex items-center space-x-3 group">
-            <div className="w-12 h-12 bg-gradient-to-br from-amber-600 to-amber-800 rounded-lg flex items-center justify-center">
+            <div className="w-12 h-12 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-200 transition-transform group-hover:scale-105">
               <span className="text-2xl font-bold text-white">A</span>
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-white tracking-tight">ALTITANS</h1>
-              <p className="text-xs text-amber-400">by Sahib Singh Hora</p>
+              <h1 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent tracking-tight">ALTITANS</h1>
+              <p className="text-xs text-indigo-600 font-medium">by Sahib Singh Hora</p>
             </div>
           </button>
 
           {/* Desktop Menu */}
-          <nav className="hidden lg:flex items-center space-x-1">
+          <nav className="hidden lg:flex items-center space-x-2">
             {menuItems.map(item => (
               <button
                 key={item.id}
                 onClick={() => navigate(item.id)}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                   currentPage === item.id
-                    ? 'bg-amber-600 text-white'
-                    : 'text-slate-300 hover:text-white hover:bg-slate-800'
+                    ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md'
+                    : 'text-slate-700 hover:text-indigo-600 hover:bg-indigo-50'
                 }`}
               >
                 {item.label}
@@ -93,7 +93,7 @@ const Header = ({ currentPage, navigate }) => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden text-white p-2"
+            className="lg:hidden text-slate-700 p-2 hover:bg-indigo-50 rounded-lg"
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {mobileMenuOpen ? (
@@ -117,8 +117,8 @@ const Header = ({ currentPage, navigate }) => {
                 }}
                 className={`block w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition-all ${
                   currentPage === item.id
-                    ? 'bg-amber-600 text-white'
-                    : 'text-slate-300 hover:bg-slate-800'
+                    ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white'
+                    : 'text-slate-700 hover:bg-indigo-50'
                 }`}
               >
                 {item.label}

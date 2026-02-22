@@ -133,15 +133,15 @@ const Header = ({ currentPage, navigate }) => {
 
 const Footer = ({ navigate }) => {
   return (
-    <footer className="bg-slate-950 border-t border-amber-900/20 mt-20">
+    <footer className="bg-gradient-to-br from-slate-900 via-indigo-900 to-purple-900 border-t border-indigo-800/30 mt-20">
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
-            <h3 className="text-amber-400 font-bold text-lg mb-4">ALTITANS</h3>
-            <p className="text-slate-400 text-sm leading-relaxed">
+            <h3 className="text-indigo-300 font-bold text-lg mb-4">ALTITANS</h3>
+            <p className="text-slate-300 text-sm leading-relaxed">
               SEBI Registered Research Analyst providing independent equity and options research.
             </p>
-            <p className="text-amber-500 text-xs mt-4 font-medium">
+            <p className="text-indigo-400 text-xs mt-4 font-medium">
               INH0000XXXXX
             </p>
           </div>
@@ -149,46 +149,46 @@ const Footer = ({ navigate }) => {
           <div>
             <h4 className="text-white font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2">
-              <li><button onClick={() => navigate('about')} className="text-slate-400 hover:text-amber-400 text-sm transition-colors">About</button></li>
-              <li><button onClick={() => navigate('services')} className="text-slate-400 hover:text-amber-400 text-sm transition-colors">Services</button></li>
-              <li><button onClick={() => navigate('philosophy')} className="text-slate-400 hover:text-amber-400 text-sm transition-colors">Philosophy</button></li>
-              <li><button onClick={() => navigate('reports')} className="text-slate-400 hover:text-amber-400 text-sm transition-colors">Reports</button></li>
+              <li><button onClick={() => navigate('about')} className="text-slate-300 hover:text-indigo-300 text-sm transition-colors">About</button></li>
+              <li><button onClick={() => navigate('services')} className="text-slate-300 hover:text-indigo-300 text-sm transition-colors">Services</button></li>
+              <li><button onClick={() => navigate('philosophy')} className="text-slate-300 hover:text-indigo-300 text-sm transition-colors">Philosophy</button></li>
+              <li><button onClick={() => navigate('reports')} className="text-slate-300 hover:text-indigo-300 text-sm transition-colors">Reports</button></li>
             </ul>
           </div>
 
           <div>
             <h4 className="text-white font-semibold mb-4">Legal</h4>
             <ul className="space-y-2">
-              <li><button onClick={() => navigate('disclosures')} className="text-slate-400 hover:text-amber-400 text-sm transition-colors">Disclosures</button></li>
-              <li><button onClick={() => navigate('grievance')} className="text-slate-400 hover:text-amber-400 text-sm transition-colors">Grievance Redressal</button></li>
-              <li><button onClick={() => navigate('privacy')} className="text-slate-400 hover:text-amber-400 text-sm transition-colors">Privacy Policy</button></li>
-              <li><button onClick={() => navigate('fees')} className="text-slate-400 hover:text-amber-400 text-sm transition-colors">Fees</button></li>
+              <li><button onClick={() => navigate('disclosures')} className="text-slate-300 hover:text-indigo-300 text-sm transition-colors">Disclosures</button></li>
+              <li><button onClick={() => navigate('grievance')} className="text-slate-300 hover:text-indigo-300 text-sm transition-colors">Grievance Redressal</button></li>
+              <li><button onClick={() => navigate('privacy')} className="text-slate-300 hover:text-indigo-300 text-sm transition-colors">Privacy Policy</button></li>
+              <li><button onClick={() => navigate('fees')} className="text-slate-300 hover:text-indigo-300 text-sm transition-colors">Fees</button></li>
             </ul>
           </div>
 
           <div>
             <h4 className="text-white font-semibold mb-4">Contact</h4>
             <ul className="space-y-3">
-              <li className="flex items-start text-slate-400 text-sm">
-                <Mail className="w-4 h-4 mr-2 mt-0.5 text-amber-500 flex-shrink-0" />
+              <li className="flex items-start text-slate-300 text-sm">
+                <Mail className="w-4 h-4 mr-2 mt-0.5 text-indigo-400 flex-shrink-0" />
                 <span>info@altitans.com</span>
               </li>
-              <li className="flex items-start text-slate-400 text-sm">
-                <Phone className="w-4 h-4 mr-2 mt-0.5 text-amber-500 flex-shrink-0" />
+              <li className="flex items-start text-slate-300 text-sm">
+                <Phone className="w-4 h-4 mr-2 mt-0.5 text-indigo-400 flex-shrink-0" />
                 <span>+91-9098887210</span>
               </li>
-              <li className="flex items-start text-slate-400 text-sm">
-                <MapPin className="w-4 h-4 mr-2 mt-0.5 text-amber-500 flex-shrink-0" />
+              <li className="flex items-start text-slate-300 text-sm">
+                <MapPin className="w-4 h-4 mr-2 mt-0.5 text-indigo-400 flex-shrink-0" />
                 <span>Jabalpur, Madhya Pradesh</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <Separator className="my-8 bg-amber-900/20" />
+        <Separator className="my-8 bg-indigo-800/30" />
 
         <div className="text-center">
-          <p className="text-slate-500 text-xs mb-2">
+          <p className="text-slate-400 text-xs mb-2">
             SEBI Registration Number: INH0000XXXXX | Registration Date: 15 March 2026
           </p>
           <p className="text-slate-500 text-xs">

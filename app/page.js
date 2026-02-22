@@ -1,8 +1,7 @@
 'use client'
 
-import { useState } from 'react'
-import Link from 'next/link'
-import { ChevronRight, Shield, FileText, TrendingUp, AlertCircle, Mail, Phone, MapPin, CheckCircle } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { ChevronRight, TrendingUp, Shield, BarChart3, Briefcase, Mail, Phone, MapPin, CheckCircle, Award, Target, Zap, Lock } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -12,6 +11,18 @@ import { Separator } from '@/components/ui/separator'
 
 const App = () => {
   const [currentPage, setCurrentPage] = useState('home')
+  const [scrollProgress, setScrollProgress] = useState(0)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const totalHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight
+      const progress = (window.scrollY / totalHeight) * 100
+      setScrollProgress(progress)
+    }
+
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   const navigate = (page) => {
     setCurrentPage(page)
@@ -20,22 +31,25 @@ const App = () => {
 
   const renderPage = () => {
     switch(currentPage) {
-      case 'home': return <HomePage navigate={navigate} />
-      case 'about': return <AboutPage navigate={navigate} />
+      case 'home': return <LandingPage navigate={navigate} />
+      case 'founder': return <FounderPage navigate={navigate} />
+      case 'framework': return <FrameworkPage navigate={navigate} />
       case 'services': return <ServicesPage navigate={navigate} />
-      case 'philosophy': return <PhilosophyPage navigate={navigate} />
-      case 'reports': return <ReportsPage navigate={navigate} />
-      case 'fees': return <FeesPage navigate={navigate} />
-      case 'disclosures': return <DisclosuresPage navigate={navigate} />
-      case 'grievance': return <GrievancePage navigate={navigate} />
-      case 'privacy': return <PrivacyPage navigate={navigate} />
-      case 'contact': return <ContactPage navigate={navigate} />
-      default: return <HomePage navigate={navigate} />
+      case 'compliance': return <CompliancePage navigate={navigate} />
+      default: return <LandingPage navigate={navigate} />
     }
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+    <div className="min-h-screen bg-[#0B0E11] text-[#E5E7EB]">
+      {/* Scroll Progress Bar */}
+      <div className="fixed top-0 left-0 w-full h-1 bg-gray-900 z-50">
+        <div 
+          className="h-full bg-gradient-to-r from-[#2E5BFF] to-[#00C805] transition-all duration-300"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
+      
       <Header currentPage={currentPage} navigate={navigate} />
       <main>
         {renderPage()}
@@ -50,50 +64,50 @@ const Header = ({ currentPage, navigate }) => {
 
   const menuItems = [
     { id: 'home', label: 'Home' },
-    { id: 'about', label: 'About' },
+    { id: 'founder', label: 'The Founder' },
+    { id: 'framework', label: 'Titan Framework' },
     { id: 'services', label: 'Services' },
-    { id: 'philosophy', label: 'Philosophy' },
-    { id: 'reports', label: 'Reports' },
-    { id: 'fees', label: 'Fees' },
-    { id: 'disclosures', label: 'Disclosures' },
-    { id: 'contact', label: 'Contact' }
+    { id: 'compliance', label: 'Compliance' }
   ]
 
   return (
-    <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-indigo-100 shadow-sm">
+    <header className="sticky top-1 z-40 backdrop-blur-xl bg-[#0B0E11]/80 border-b border-gray-800/50">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
           <button onClick={() => navigate('home')} className="flex items-center space-x-3 group">
-            <div className="w-12 h-12 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-200 transition-transform group-hover:scale-105">
-              <span className="text-2xl font-bold text-white">A</span>
+            <div className="w-12 h-12 bg-gradient-to-br from-[#2E5BFF] to-[#00C805] rounded-lg flex items-center justify-center shadow-lg shadow-blue-500/50 transition-all group-hover:shadow-blue-500/70 group-hover:scale-105">
+              <span className="text-2xl font-black text-white">A</span>
             </div>
             <div>
-              <h1 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent tracking-tight">ALTITANS</h1>
-              <p className="text-xs text-indigo-600 font-medium">by Sahib Singh Hora</p>
+              <h1 className="text-2xl font-black tracking-tight text-white">ALTITANS</h1>
+              <p className="text-xs text-[#2E5BFF] font-semibold">Engineered Alpha</p>
             </div>
           </button>
 
           {/* Desktop Menu */}
-          <nav className="hidden lg:flex items-center space-x-2">
+          <nav className="hidden lg:flex items-center space-x-1">
             {menuItems.map(item => (
               <button
                 key={item.id}
                 onClick={() => navigate(item.id)}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                className={`px-5 py-2.5 rounded-lg text-sm font-bold tracking-wide transition-all ${
                   currentPage === item.id
-                    ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md'
-                    : 'text-slate-700 hover:text-indigo-600 hover:bg-indigo-50'
+                    ? 'bg-[#2E5BFF] text-white shadow-lg shadow-blue-500/50'
+                    : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
                 }`}
               >
                 {item.label}
               </button>
             ))}
+            <Button className="ml-4 bg-[#00C805] hover:bg-[#00b004] text-black font-black px-6 shadow-lg shadow-green-500/30">
+              Subscribe
+            </Button>
           </nav>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden text-slate-700 p-2 hover:bg-indigo-50 rounded-lg"
+            className="lg:hidden text-white p-2 hover:bg-gray-800 rounded-lg"
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {mobileMenuOpen ? (
@@ -107,7 +121,7 @@ const Header = ({ currentPage, navigate }) => {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <nav className="lg:hidden pb-4 space-y-1">
+          <nav className="lg:hidden pb-4 space-y-2">
             {menuItems.map(item => (
               <button
                 key={item.id}
@@ -115,10 +129,10 @@ const Header = ({ currentPage, navigate }) => {
                   navigate(item.id)
                   setMobileMenuOpen(false)
                 }}
-                className={`block w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition-all ${
+                className={`block w-full text-left px-4 py-3 rounded-lg text-sm font-bold transition-all ${
                   currentPage === item.id
-                    ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white'
-                    : 'text-slate-700 hover:bg-indigo-50'
+                    ? 'bg-[#2E5BFF] text-white'
+                    : 'text-gray-400 hover:bg-gray-800/50'
                 }`}
               >
                 {item.label}
@@ -133,66 +147,47 @@ const Header = ({ currentPage, navigate }) => {
 
 const Footer = ({ navigate }) => {
   return (
-    <footer className="bg-gradient-to-br from-slate-900 via-indigo-900 to-purple-900 border-t border-indigo-800/30 mt-20">
+    <footer className="bg-black/50 border-t border-gray-800/50 mt-20">
       <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
-            <h3 className="text-indigo-300 font-bold text-lg mb-4">ALTITANS</h3>
-            <p className="text-slate-300 text-sm leading-relaxed">
-              SEBI Registered Research Analyst providing independent equity and options research.
+            <h3 className="text-[#2E5BFF] font-black text-lg mb-4">ALTITANS</h3>
+            <p className="text-gray-400 text-sm leading-relaxed mb-4">
+              Precision in Motion. Engineered Alpha.
             </p>
-            <p className="text-indigo-400 text-xs mt-4 font-medium">
-              INH0000XXXXX
-            </p>
+            <p className="text-[#2E5BFF] text-xs font-bold">SEBI Regd: INH0000XXXXX</p>
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-4">Quick Links</h4>
+            <h4 className="text-white font-bold mb-4">Quick Links</h4>
             <ul className="space-y-2">
-              <li><button onClick={() => navigate('about')} className="text-slate-300 hover:text-indigo-300 text-sm transition-colors">About</button></li>
-              <li><button onClick={() => navigate('services')} className="text-slate-300 hover:text-indigo-300 text-sm transition-colors">Services</button></li>
-              <li><button onClick={() => navigate('philosophy')} className="text-slate-300 hover:text-indigo-300 text-sm transition-colors">Philosophy</button></li>
-              <li><button onClick={() => navigate('reports')} className="text-slate-300 hover:text-indigo-300 text-sm transition-colors">Reports</button></li>
+              <li><button onClick={() => navigate('founder')} className="text-gray-400 hover:text-[#2E5BFF] text-sm transition-colors">The Founder</button></li>
+              <li><button onClick={() => navigate('framework')} className="text-gray-400 hover:text-[#2E5BFF] text-sm transition-colors">Titan Framework</button></li>
+              <li><button onClick={() => navigate('services')} className="text-gray-400 hover:text-[#2E5BFF] text-sm transition-colors">Services</button></li>
+              <li><button onClick={() => navigate('compliance')} className="text-gray-400 hover:text-[#2E5BFF] text-sm transition-colors">Compliance</button></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-4">Legal</h4>
-            <ul className="space-y-2">
-              <li><button onClick={() => navigate('disclosures')} className="text-slate-300 hover:text-indigo-300 text-sm transition-colors">Disclosures</button></li>
-              <li><button onClick={() => navigate('grievance')} className="text-slate-300 hover:text-indigo-300 text-sm transition-colors">Grievance Redressal</button></li>
-              <li><button onClick={() => navigate('privacy')} className="text-slate-300 hover:text-indigo-300 text-sm transition-colors">Privacy Policy</button></li>
-              <li><button onClick={() => navigate('fees')} className="text-slate-300 hover:text-indigo-300 text-sm transition-colors">Fees</button></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-white font-semibold mb-4">Contact</h4>
+            <h4 className="text-white font-bold mb-4">Contact</h4>
             <ul className="space-y-3">
-              <li className="flex items-start text-slate-300 text-sm">
-                <Mail className="w-4 h-4 mr-2 mt-0.5 text-indigo-400 flex-shrink-0" />
+              <li className="flex items-start text-gray-400 text-sm">
+                <Mail className="w-4 h-4 mr-2 mt-0.5 text-[#2E5BFF] flex-shrink-0" />
                 <span>info@altitans.com</span>
               </li>
-              <li className="flex items-start text-slate-300 text-sm">
-                <Phone className="w-4 h-4 mr-2 mt-0.5 text-indigo-400 flex-shrink-0" />
-                <span>+91-9098887210</span>
-              </li>
-              <li className="flex items-start text-slate-300 text-sm">
-                <MapPin className="w-4 h-4 mr-2 mt-0.5 text-indigo-400 flex-shrink-0" />
+              <li className="flex items-start text-gray-400 text-sm">
+                <MapPin className="w-4 h-4 mr-2 mt-0.5 text-[#2E5BFF] flex-shrink-0" />
                 <span>Jabalpur, Madhya Pradesh</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <Separator className="my-8 bg-indigo-800/30" />
+        <Separator className="my-8 bg-gray-800" />
 
         <div className="text-center">
-          <p className="text-slate-400 text-xs mb-2">
-            SEBI Registration Number: INH0000XXXXX | Registration Date: 15 March 2026
-          </p>
-          <p className="text-slate-500 text-xs">
-            © 2026 ALTITANS. All rights reserved.
+          <p className="text-gray-500 text-xs">
+            © 2026 ALTITANS. Engineered for Titans.
           </p>
         </div>
       </div>
@@ -200,135 +195,132 @@ const Footer = ({ navigate }) => {
   )
 }
 
-const HomePage = ({ navigate }) => {
+const LandingPage = ({ navigate }) => {
   return (
     <div>
       {/* Hero Section */}
       <section className="relative py-20 lg:py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-100 via-purple-50 to-pink-50"></div>
-        <div className="absolute inset-0 opacity-30">
-          <div className="absolute top-20 left-10 w-72 h-72 bg-indigo-300 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
-          <div className="absolute top-40 right-10 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
-          <div className="absolute bottom-20 left-1/2 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
+        <div className="absolute inset-0">
+          <div className="absolute top-20 right-20 w-96 h-96 bg-[#2E5BFF]/20 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-20 left-20 w-96 h-96 bg-[#00C805]/10 rounded-full blur-3xl"></div>
         </div>
+        
         <div className="container mx-auto px-4 relative">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-block px-6 py-2 bg-white/80 backdrop-blur-sm border border-indigo-200 rounded-full mb-6 shadow-sm">
-              <span className="text-indigo-700 text-sm font-semibold">SEBI Registered Research Analyst</span>
+          <div className="max-w-5xl mx-auto text-center">
+            <div className="inline-block px-6 py-2 bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-full mb-8">
+              <span className="text-[#2E5BFF] text-sm font-bold tracking-wide">SEBI REGISTERED RESEARCH ANALYST</span>
             </div>
-            <h1 className="text-5xl lg:text-7xl font-bold text-slate-900 mb-6 leading-tight">
-              Independent Research.<br />
-              <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">Structured Risk Framework.</span>
+            
+            <h1 className="text-5xl lg:text-7xl font-black text-white mb-6 leading-tight tracking-tight">
+              ALTITANS:
+              <br />
+              <span className="bg-gradient-to-r from-[#2E5BFF] to-[#00C805] bg-clip-text text-transparent">
+                Precision in Motion
+              </span>
+              <br />
+              <span className="text-4xl lg:text-6xl">Engineered Alpha.</span>
             </h1>
-            <p className="text-xl text-slate-600 mb-8 leading-relaxed max-w-3xl mx-auto">
-              Equity, Options and Thematic Research built on disciplined analysis and regulatory compliance.
+            
+            <p className="text-xl lg:text-2xl text-gray-400 mb-10 leading-relaxed max-w-3xl mx-auto font-medium">
+              Institutional-grade research by Sahib Singh Hora.<br />
+              We don't predict the market; we <span className="text-white font-bold">calculate it</span>.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button 
-                onClick={() => navigate('services')}
-                className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white px-8 py-6 text-lg shadow-lg shadow-indigo-200 hover:shadow-xl transition-all"
-              >
-                Explore Services
-                <ChevronRight className="ml-2 w-5 h-5" />
-              </Button>
-              <Button 
-                onClick={() => navigate('contact')}
-                variant="outline"
-                className="border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-50 px-8 py-6 text-lg font-semibold"
-              >
-                Get in Touch
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* About Snapshot */}
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-4xl font-bold text-slate-900 mb-6 text-center">About ALTITANS</h2>
-            <div className="bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100 rounded-2xl p-8 shadow-lg">
-              <p className="text-slate-700 leading-relaxed mb-4 text-lg">
-                ALTITANS is a SEBI Registered Research Analyst (Registration No: INH0000XXXXX) founded by <span className="text-indigo-600 font-semibold">Sahib Singh Hora</span>. We provide independent research and analysis on equity markets, options strategies, and thematic investment opportunities.
-              </p>
-              <p className="text-slate-700 leading-relaxed text-lg">
-                Our research is built on a foundation of disciplined analysis, structured risk management, and strict adherence to regulatory compliance under SEBI (Research Analyst) Regulations, 2014.
-              </p>
-              <div className="mt-6">
-                <Button onClick={() => navigate('about')} variant="outline" className="border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-50 font-semibold">
-                  Learn More About Us
-                  <ChevronRight className="ml-2 w-4 h-4" />
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Services Overview */}
-      <section className="py-16 bg-gradient-to-br from-blue-50 to-indigo-50">
-        <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-bold text-slate-900 mb-4 text-center">Our Services</h2>
-          <p className="text-slate-600 text-center mb-12 max-w-2xl mx-auto">
-            Comprehensive research services across equity markets, options strategies, and thematic opportunities
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {[
-              { icon: TrendingUp, title: 'Equity Research', desc: 'Large Cap equity analysis with fundamental and technical insights', gradient: 'from-blue-500 to-cyan-500' },
-              { icon: FileText, title: 'Mid & Small Cap', desc: 'Research coverage on emerging market opportunities', gradient: 'from-indigo-500 to-purple-500' },
-              { icon: Shield, title: 'Options Research', desc: 'Strategic options analysis and risk-defined strategies', gradient: 'from-purple-500 to-pink-500' },
-              { icon: TrendingUp, title: 'Model Portfolio', desc: 'Structured portfolio recommendations based on research', gradient: 'from-pink-500 to-rose-500' },
-              { icon: FileText, title: 'Technical Research', desc: 'Chart-based analysis and technical indicators', gradient: 'from-rose-500 to-orange-500' },
-              { icon: Shield, title: 'Thematic Research', desc: 'Sector and theme-based investment research', gradient: 'from-orange-500 to-amber-500' }
-            ].map((service, idx) => (
-              <Card key={idx} className="bg-white border-indigo-100 hover:border-indigo-300 hover:shadow-xl transition-all group">
-                <CardHeader>
-                  <div className={`w-14 h-14 bg-gradient-to-br ${service.gradient} rounded-xl flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition-transform`}>
-                    <service.icon className="w-7 h-7 text-white" />
-                  </div>
-                  <CardTitle className="text-slate-900 text-xl">{service.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-slate-600 text-sm leading-relaxed">{service.desc}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-          <div className="text-center mt-8">
-            <Button onClick={() => navigate('services')} className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white shadow-lg">
-              View All Services
-              <ChevronRight className="ml-2 w-4 h-4" />
+            
+            <Button className="bg-gradient-to-r from-[#2E5BFF] to-[#00C805] hover:shadow-2xl hover:shadow-blue-500/50 text-white px-10 py-7 text-lg font-black rounded-xl transition-all transform hover:scale-105">
+              Join the Inner Circle
+              <ChevronRight className="ml-2 w-6 h-6" />
             </Button>
           </div>
         </div>
       </section>
 
-      {/* Compliance Notice */}
-      <section className="py-16 bg-white">
+      {/* Trust Bar */}
+      <section className="py-6 bg-gray-900/50 border-y border-gray-800">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <Alert className="bg-amber-50 border-2 border-amber-200 shadow-md">
-              <AlertCircle className="h-5 w-5 text-amber-600" />
-              <AlertDescription className="text-slate-700 leading-relaxed">
-                <span className="font-bold text-amber-700">Important Compliance Notice:</span> Services provided by ALTITANS are limited to research and recommendations in compliance with SEBI (Research Analyst) Regulations, 2014. We do not provide portfolio management services, investment advisory services, or execution services. All research is for informational purposes only.
-              </AlertDescription>
-            </Alert>
+          <div className="flex items-center justify-center gap-8 flex-wrap text-sm">
+            <div className="flex items-center text-gray-300">
+              <Award className="w-5 h-5 text-[#2E5BFF] mr-2" />
+              <span className="font-bold">17+ Years Experience</span>
+            </div>
+            <div className="w-1 h-4 bg-gray-700"></div>
+            <div className="flex items-center text-gray-300">
+              <Shield className="w-5 h-5 text-[#2E5BFF] mr-2" />
+              <span className="font-bold">SEBI Regd RA</span>
+            </div>
+            <div className="w-1 h-4 bg-gray-700"></div>
+            <div className="flex items-center text-gray-300">
+              <Briefcase className="w-5 h-5 text-[#2E5BFF] mr-2" />
+              <span className="font-bold">Ex-Trident Chairman's Office</span>
+            </div>
+            <div className="w-1 h-4 bg-gray-700"></div>
+            <div className="flex items-center text-gray-300">
+              <Target className="w-5 h-5 text-[#2E5BFF] mr-2" />
+              <span className="font-bold">UK Research Pedigree</span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Risk Disclaimer */}
-      <section className="py-16 bg-gradient-to-br from-red-50 to-pink-50">
+      {/* Social Proof */}
+      <section className="py-16">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto bg-white border-2 border-red-200 rounded-2xl p-8 shadow-lg">
-            <h3 className="text-2xl font-bold text-red-600 mb-4 flex items-center">
-              <AlertCircle className="w-7 h-7 mr-3" />
-              Risk Disclaimer
-            </h3>
-            <p className="text-slate-700 text-base leading-relaxed">
-              Investments in securities market are subject to market risks. Past performance is not indicative of future results. Investors are advised to read all research reports carefully and exercise independent judgment before taking any investment decision. ALTITANS does not guarantee returns and is not liable for any losses incurred based on our research.
+          <div className="max-w-4xl mx-auto">
+            <p className="text-center text-gray-500 text-sm mb-8 font-bold tracking-wider">REGULATED & RECOGNIZED BY</p>
+            <div className="flex items-center justify-center gap-12 flex-wrap">
+              <div className="text-2xl font-black text-gray-700">NSE</div>
+              <div className="text-2xl font-black text-gray-700">BSE</div>
+              <div className="text-2xl font-black text-gray-700">SEBI</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Value Proposition */}
+      <section className="py-20 relative">
+        <div className="container mx-auto px-4">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-4xl lg:text-5xl font-black text-white text-center mb-16">
+              The Signal <span className="text-[#2E5BFF]">vs.</span> The Noise
+            </h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {[
+                { icon: Target, title: 'Precision Analytics', desc: 'Greek-neutral modeling with Delta, Theta, and Vega optimization' },
+                { icon: Shield, title: 'Risk Discipline', desc: 'Capital preservation firewall with institutional-grade stop-loss protocols' },
+                { icon: Zap, title: 'Titan Instinct', desc: '17 years of screen time refined into algorithmic edge' }
+              ].map((item, idx) => (
+                <Card key={idx} className="bg-gradient-to-br from-gray-900/80 to-gray-800/50 border-gray-700 backdrop-blur-xl hover:border-[#2E5BFF] transition-all group hover:shadow-2xl hover:shadow-blue-500/20">
+                  <CardHeader>
+                    <div className="w-16 h-16 bg-gradient-to-br from-[#2E5BFF] to-[#00C805] rounded-xl flex items-center justify-center mb-4 shadow-lg shadow-blue-500/50 group-hover:scale-110 transition-transform">
+                      <item.icon className="w-8 h-8 text-white" />
+                    </div>
+                    <CardTitle className="text-white text-2xl font-black">{item.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-gray-400 leading-relaxed">{item.desc}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 relative">
+        <div className="absolute inset-0 bg-gradient-to-r from-[#2E5BFF]/10 to-[#00C805]/10"></div>
+        <div className="container mx-auto px-4 relative">
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-4xl lg:text-5xl font-black text-white mb-6">
+              Ready to Become a <span className="text-[#2E5BFF]">Titan</span>?
+            </h2>
+            <p className="text-xl text-gray-400 mb-10">
+              Join the elite circle of investors who don't follow the market—they engineer it.
             </p>
+            <Button onClick={() => navigate('services')} className="bg-[#00C805] hover:bg-[#00b004] text-black font-black px-12 py-7 text-lg rounded-xl shadow-2xl shadow-green-500/30 transform hover:scale-105 transition-all">
+              Explore Services
+              <ChevronRight className="ml-2 w-6 h-6" />
+            </Button>
           </div>
         </div>
       </section>
@@ -336,100 +328,175 @@ const HomePage = ({ navigate }) => {
   )
 }
 
-const AboutPage = ({ navigate }) => {
+const FounderPage = ({ navigate }) => {
   return (
-    <div className="py-16 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 min-h-screen">
+    <div className="py-20 min-h-screen">
       <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-5xl font-bold text-slate-900 mb-8">About ALTITANS</h1>
-          
-          <Card className="bg-white border-indigo-100 shadow-lg mb-8">
-            <CardHeader>
-              <CardTitle className="text-3xl text-slate-900">Company Information</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4 text-slate-700">
-              <div>
-                <p className="text-sm text-amber-400 mb-1">Full Name</p>
-                <p className="font-medium text-white">Sahib Singh Hora</p>
-              </div>
-              <Separator className="bg-amber-900/20" />
-              <div>
-                <p className="text-sm text-amber-400 mb-1">Trade Name</p>
-                <p className="font-medium text-white">ALTITANS</p>
-              </div>
-              <Separator className="bg-amber-900/20" />
-              <div>
-                <p className="text-sm text-amber-400 mb-1">SEBI Registration Number</p>
-                <p className="font-medium text-white">INH0000XXXXX</p>
-              </div>
-              <Separator className="bg-amber-900/20" />
-              <div>
-                <p className="text-sm text-amber-400 mb-1">Registration Date</p>
-                <p className="font-medium text-white">15 March 2026</p>
-              </div>
-            </CardContent>
-          </Card>
+        <div className="max-w-5xl mx-auto">
+          <h1 className="text-5xl lg:text-6xl font-black text-white mb-6 text-center">
+            The Journey of a <span className="text-[#2E5BFF]">Titan</span>
+          </h1>
+          <p className="text-xl text-gray-400 text-center mb-16 max-w-3xl mx-auto">
+            From the furnace of the 2009 crisis to the boardrooms of corporate India—this is the story of Sahib Singh Hora.
+          </p>
 
-          <Card className="bg-slate-800/50 border-amber-900/20 mb-8">
-            <CardHeader>
-              <CardTitle className="text-2xl text-white">Registered Office</CardTitle>
-            </CardHeader>
-            <CardContent className="text-slate-300">
-              <div className="space-y-1">
-                <p>86/2 Opposite Ice Factory</p>
-                <p>Prem Nagar, Madan Mahal</p>
-                <p>Jabalpur, Madhya Pradesh</p>
-                <p>India – 482001</p>
-              </div>
-            </CardContent>
-          </Card>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+            <div className="space-y-8">
+              <Card className="bg-gradient-to-br from-gray-900/80 to-gray-800/50 border-gray-700 backdrop-blur-xl">
+                <CardHeader>
+                  <div className="w-12 h-12 bg-[#2E5BFF] rounded-lg flex items-center justify-center mb-4">
+                    <span className="text-2xl font-black text-white">2009</span>
+                  </div>
+                  <CardTitle className="text-2xl font-black text-white">The Genesis</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-400 leading-relaxed">
+                    Started in the furnace of the global financial crisis. While markets burned, the foundation of disciplined research was being forged.
+                  </p>
+                </CardContent>
+              </Card>
 
-          <Card className="bg-slate-800/50 border-amber-900/20 mb-8">
-            <CardHeader>
-              <CardTitle className="text-2xl text-white">Contact Details</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4 text-slate-300">
-              <div className="flex items-center">
-                <Phone className="w-5 h-5 text-amber-500 mr-3" />
-                <div>
-                  <p className="text-sm text-amber-400">Contact Number</p>
-                  <p className="font-medium text-white">+91-9098887210</p>
+              <Card className="bg-gradient-to-br from-gray-900/80 to-gray-800/50 border-gray-700 backdrop-blur-xl">
+                <CardHeader>
+                  <div className="w-12 h-12 bg-[#2E5BFF] rounded-lg flex items-center justify-center mb-4">
+                    <Briefcase className="w-6 h-6 text-white" />
+                  </div>
+                  <CardTitle className="text-2xl font-black text-white">The Boardroom</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-400 leading-relaxed">
+                    Executive Assistant to the Chairman at Trident Limited. Institutional strategy, capital allocation, and C-suite decision-making.
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-gradient-to-br from-gray-900/80 to-gray-800/50 border-gray-700 backdrop-blur-xl">
+                <CardHeader>
+                  <div className="w-12 h-12 bg-[#2E5BFF] rounded-lg flex items-center justify-center mb-4">
+                    <Target className="w-6 h-6 text-white" />
+                  </div>
+                  <CardTitle className="text-2xl font-black text-white">Global Lens</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-400 leading-relaxed">
+                    Research Associate in the UK. Macro-intelligence, cross-border capital flows, and global market dynamics.
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+
+            <div className="flex items-center justify-center">
+              <div className="relative">
+                <div className="absolute inset-0 bg-gradient-to-br from-[#2E5BFF] to-[#00C805] rounded-2xl blur-2xl opacity-30"></div>
+                <div className="relative bg-gradient-to-br from-gray-900 to-gray-800 border-2 border-[#2E5BFF] rounded-2xl p-12 text-center">
+                  <div className="w-48 h-48 bg-gradient-to-br from-gray-700 to-gray-600 rounded-full mx-auto mb-6 flex items-center justify-center">
+                    <span className="text-6xl font-black text-white">SH</span>
+                  </div>
+                  <h2 className="text-3xl font-black text-white mb-2">Sahib Singh Hora</h2>
+                  <p className="text-[#2E5BFF] font-bold mb-4">Founder & Chief Research Officer</p>
+                  <div className="text-sm text-gray-400 space-y-1">
+                    <p className="font-bold text-white">SEBI Regd RA: INH0000XXXXX</p>
+                    <p>17+ Years Market Experience</p>
+                    <p>Ex-Trident Limited</p>
+                    <p>UK Research Pedigree</p>
+                  </div>
                 </div>
               </div>
-              <div className="flex items-center">
-                <Mail className="w-5 h-5 text-amber-500 mr-3" />
-                <div>
-                  <p className="text-sm text-amber-400">Email</p>
-                  <p className="font-medium text-white">info@altitans.com</p>
-                </div>
-              </div>
-              <div className="flex items-center">
-                <Mail className="w-5 h-5 text-amber-500 mr-3" />
-                <div>
-                  <p className="text-sm text-amber-400">Grievance Email</p>
-                  <p className="font-medium text-white">sahib13singh13@gmail.com</p>
-                </div>
-              </div>
-              <div>
-                <p className="text-sm text-amber-400 mb-1">Working Hours</p>
-                <p className="font-medium text-white">9:00 AM to 7:00 PM (Monday to Friday)</p>
-              </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
 
-          <Card className="bg-slate-800/50 border-amber-900/20">
+          <Card className="bg-gradient-to-br from-[#2E5BFF]/10 to-[#00C805]/10 border-[#2E5BFF] backdrop-blur-xl">
             <CardHeader>
-              <CardTitle className="text-2xl text-white">About Our Founder</CardTitle>
+              <CardTitle className="text-3xl font-black text-white text-center">The Philosophy</CardTitle>
             </CardHeader>
-            <CardContent className="text-slate-300">
-              <p className="leading-relaxed mb-4">
-                ALTITANS is founded and managed by Sahib Singh Hora, a SEBI Registered Research Analyst committed to providing independent, unbiased research to investors.
+            <CardContent>
+              <p className="text-xl text-gray-300 leading-relaxed text-center max-w-3xl mx-auto">
+                "In a world drowning in noise, I engineer signal. Data is the raw material; Instinct is the refined edge. This is not prediction—this is <span className="text-[#2E5BFF] font-black">Engineered Conviction</span>."
               </p>
-              <p className="leading-relaxed">
-                Our research philosophy is built on rigorous analysis, disciplined risk management, and strict adherence to regulatory frameworks. We believe in transparency, integrity, and putting investor interests first.
-              </p>
+              <p className="text-right text-gray-400 mt-6 italic">— Sahib Singh Hora</p>
             </CardContent>
           </Card>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const FrameworkPage = ({ navigate }) => {
+  const stages = [
+    { 
+      num: '01', 
+      title: 'The Data Foundry', 
+      desc: 'Deep macro-data mining across 15+ fundamental parameters. Market cap analysis, P/E ratios, sector rotation patterns, and institutional flow tracking.',
+      icon: BarChart3
+    },
+    { 
+      num: '02', 
+      title: 'Quant Analytics', 
+      desc: 'Greek-neutral modeling with Δ (Delta), Θ (Theta), and V (Vega) optimization. Volatility surface analysis and probability-weighted outcome scenarios.',
+      icon: Target
+    },
+    { 
+      num: '03', 
+      title: 'Risk Discipline', 
+      desc: 'The capital preservation firewall. Position sizing algorithms, stop-loss protocols, and portfolio heat mapping to protect downside.',
+      icon: Shield
+    },
+    { 
+      num: '04', 
+      title: 'The Titan Instinct', 
+      desc: 'The final convergence of 17 years of screen time. Pattern recognition that transcends algorithms—the art within the science.',
+      icon: Zap
+    }
+  ]
+
+  return (
+    <div className="py-20 min-h-screen">
+      <div className="container mx-auto px-4">
+        <div className="max-w-6xl mx-auto">
+          <h1 className="text-5xl lg:text-6xl font-black text-white mb-6 text-center">
+            The <span className="text-[#2E5BFF]">Titan Framework</span>
+          </h1>
+          <p className="text-xl text-gray-400 text-center mb-4 max-w-3xl mx-auto">
+            A 4-Stage Process: From Raw Data to Engineered Conviction
+          </p>
+          <p className="text-center text-gray-500 mb-16 italic">
+            "Data is the raw material; Instinct is the refined edge."
+          </p>
+
+          <div className="space-y-8">
+            {stages.map((stage, idx) => (
+              <Card key={idx} className="bg-gradient-to-br from-gray-900/80 to-gray-800/50 border-gray-700 backdrop-blur-xl hover:border-[#2E5BFF] transition-all group">
+                <CardContent className="p-8">
+                  <div className="flex items-start gap-6">
+                    <div className="flex-shrink-0">
+                      <div className="w-20 h-20 bg-gradient-to-br from-[#2E5BFF] to-[#00C805] rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/50 group-hover:scale-110 transition-transform">
+                        <stage.icon className="w-10 h-10 text-white" />
+                      </div>
+                    </div>
+                    <div className="flex-grow">
+                      <div className="flex items-center gap-4 mb-3">
+                        <span className="text-5xl font-black text-gray-700 group-hover:text-[#2E5BFF] transition-colors">{stage.num}</span>
+                        <h3 className="text-3xl font-black text-white">{stage.title}</h3>
+                      </div>
+                      <p className="text-gray-400 text-lg leading-relaxed">{stage.desc}</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <div className="mt-16 text-center">
+            <Card className="bg-gradient-to-br from-[#2E5BFF]/10 to-[#00C805]/10 border-[#2E5BFF] backdrop-blur-xl inline-block">
+              <CardContent className="p-8">
+                <h3 className="text-2xl font-black text-white mb-4">Philosophy Copy</h3>
+                <p className="text-xl text-gray-300 italic max-w-2xl">
+                  "Data is the raw material; Instinct is the refined edge. This is <span className="text-[#2E5BFF] font-black">Engineered Conviction</span>."
+                </p>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </div>
     </div>
@@ -439,523 +506,81 @@ const AboutPage = ({ navigate }) => {
 const ServicesPage = ({ navigate }) => {
   const services = [
     {
-      title: 'Equity Research (Large Cap)',
-      description: 'Comprehensive research coverage on large-cap stocks with fundamental analysis, valuation models, and risk assessment. Our equity research provides actionable insights for informed investment decisions.',
-      features: ['Fundamental Analysis', 'Valuation Models', 'Risk-Reward Assessment', 'Quarterly Updates']
+      title: 'Index Options',
+      subtitle: 'Mastering Volatility',
+      desc: 'Buying & Selling strategies for Nifty and Bank Nifty options. Volatility arbitrage, Greek-balanced spreads, and institutional-grade execution.',
+      price: '₹15,000/month',
+      gradient: 'from-blue-600 to-cyan-600',
+      icon: TrendingUp
     },
     {
-      title: 'Mid & Small Cap Research',
-      description: 'In-depth coverage of mid and small-cap opportunities with focus on growth potential, business quality, and management evaluation.',
-      features: ['Growth Analysis', 'Business Quality Assessment', 'Management Evaluation', 'Competitive Positioning']
+      title: 'Intraday Stock Options',
+      subtitle: 'The Pulse of Momentum',
+      desc: 'High-conviction intraday plays on stock options. Momentum scalping with defined risk parameters and real-time execution alerts.',
+      price: '₹12,000/month',
+      gradient: 'from-purple-600 to-pink-600',
+      icon: Zap
     },
     {
-      title: 'Options Research',
-      description: 'Strategic options analysis with focus on risk-defined strategies, volatility assessment, and structured trade setups.',
-      features: ['Options Strategies', 'Volatility Analysis', 'Risk Management', 'Trade Structures']
+      title: 'Swing Trades',
+      subtitle: 'The Trend Architect',
+      desc: 'Multi-day position trades capturing major trend moves. Technical + fundamental confluence with institutional position sizing.',
+      price: '₹10,000/month',
+      gradient: 'from-orange-600 to-red-600',
+      icon: BarChart3
     },
     {
       title: 'Model Portfolio',
-      description: 'Structured portfolio recommendations based on our research framework with defined allocation and risk parameters.',
-      features: ['Asset Allocation', 'Portfolio Construction', 'Rebalancing Guidelines', 'Risk Monitoring']
-    },
-    {
-      title: 'Technical Research',
-      description: 'Chart-based analysis using technical indicators, trend analysis, and pattern recognition for timing insights.',
-      features: ['Chart Patterns', 'Technical Indicators', 'Trend Analysis', 'Support/Resistance Levels']
-    },
-    {
-      title: 'Thematic Research',
-      description: 'Sector and theme-based investment research covering emerging trends, policy impacts, and structural opportunities.',
-      features: ['Sector Analysis', 'Theme Identification', 'Policy Impact Assessment', 'Long-term Trends']
+      subtitle: 'The Titan\'s Vault',
+      desc: 'Wealth compounding through diversified equity holdings. Long-term capital appreciation with quarterly rebalancing and risk management.',
+      price: '₹25,000/quarter',
+      gradient: 'from-green-600 to-emerald-600',
+      icon: Lock
     }
   ]
 
   return (
-    <div className="py-16">
+    <div className="py-20 min-h-screen">
       <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
-          <h1 className="text-4xl font-bold text-white mb-4">Our Services</h1>
-          <p className="text-slate-300 mb-12 text-lg">
-            ALTITANS provides comprehensive research services across equity markets, options strategies, and thematic opportunities.
+        <div className="max-w-7xl mx-auto">
+          <h1 className="text-5xl lg:text-6xl font-black text-white mb-6 text-center">
+            The Service <span className="text-[#2E5BFF]">Suite</span>
+          </h1>
+          <p className="text-xl text-gray-400 text-center mb-16 max-w-3xl mx-auto">
+            Four distinct revenue engines, each engineered for specific market conditions and risk appetites.
           </p>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
             {services.map((service, idx) => (
-              <Card key={idx} className="bg-slate-800/50 border-amber-900/20">
-                <CardHeader>
-                  <CardTitle className="text-xl text-white">{service.title}</CardTitle>
-                  <CardDescription className="text-slate-400">{service.description}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-2">
-                    {service.features.map((feature, fidx) => (
-                      <li key={fidx} className="flex items-center text-slate-300 text-sm">
-                        <CheckCircle className="w-4 h-4 text-amber-500 mr-2 flex-shrink-0" />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-
-          <Alert className="bg-amber-900/10 border-amber-600/30 mb-8">
-            <Shield className="h-5 w-5 text-amber-500" />
-            <AlertDescription className="text-slate-300">
-              <span className="font-semibold text-amber-400">Compliance Notice:</span> Services are limited to research and recommendations in compliance with SEBI (Research Analyst) Regulations, 2014. No portfolio management or investment advisory services are provided. All research is for informational purposes and does not constitute investment advice.
-            </AlertDescription>
-          </Alert>
-
-          <div className="text-center">
-            <Button onClick={() => navigate('fees')} className="bg-amber-600 hover:bg-amber-700 text-white">
-              View Subscription Plans
-              <ChevronRight className="ml-2 w-4 h-4" />
-            </Button>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-const PhilosophyPage = ({ navigate }) => {
-  const principles = [
-    {
-      icon: Shield,
-      title: 'Risk-First Approach',
-      description: 'We begin every analysis by identifying and quantifying risks. Capital preservation is prioritized over aggressive return targets. Our research framework emphasizes understanding downside scenarios before evaluating upside potential.'
-    },
-    {
-      icon: FileText,
-      title: 'Structured Decision Framework',
-      description: 'Our research follows a systematic, repeatable process that reduces emotional bias. Every recommendation is backed by a documented framework covering business quality, valuation, management assessment, and risk-reward analysis.'
-    },
-    {
-      icon: TrendingUp,
-      title: 'Data-Driven Analysis',
-      description: 'Research conclusions are derived from quantitative data, financial statement analysis, and evidence-based assessment. We avoid speculation and focus on facts, numbers, and verifiable information.'
-    },
-    {
-      icon: AlertCircle,
-      title: 'Capital Preservation Focus',
-      description: 'Long-term wealth creation requires protecting capital during market downturns. Our research emphasizes quality businesses, margin of safety in valuations, and diversification across positions.'
-    },
-    {
-      icon: CheckCircle,
-      title: 'Regulatory Discipline',
-      description: 'Strict adherence to SEBI regulations and ethical research practices. Full transparency in disclosures, no conflicts of interest, and independent analysis free from external influence.'
-    }
-  ]
-
-  return (
-    <div className="py-16">
-      <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl font-bold text-white mb-4">Research Philosophy</h1>
-          <p className="text-slate-300 mb-12 text-lg leading-relaxed">
-            Our investment research philosophy is built on institutional-grade principles of risk management, disciplined analysis, and regulatory compliance.
-          </p>
-
-          <div className="space-y-6">
-            {principles.map((principle, idx) => (
-              <Card key={idx} className="bg-slate-800/50 border-amber-900/20">
-                <CardHeader>
-                  <div className="flex items-start">
-                    <div className="w-12 h-12 bg-amber-900/20 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-                      <principle.icon className="w-6 h-6 text-amber-500" />
+              <Card key={idx} className="bg-gradient-to-br from-gray-900/90 to-gray-800/60 border-gray-700 backdrop-blur-xl hover:border-[#2E5BFF] transition-all group overflow-hidden relative">
+                <div className={`absolute inset-0 bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-10 transition-opacity`}></div>
+                <CardHeader className="relative">
+                  <div className="flex items-start justify-between mb-4">
+                    <div className={`w-16 h-16 bg-gradient-to-br ${service.gradient} rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform`}>
+                      <service.icon className="w-8 h-8 text-white" />
                     </div>
-                    <div>
-                      <CardTitle className="text-xl text-white mb-2">{principle.title}</CardTitle>
-                      <CardDescription className="text-slate-300 leading-relaxed">
-                        {principle.description}
-                      </CardDescription>
+                    <div className="text-right">
+                      <p className="text-3xl font-black text-white">{service.price}</p>
                     </div>
                   </div>
+                  <CardTitle className="text-3xl font-black text-white mb-2">{service.title}</CardTitle>
+                  <p className="text-[#2E5BFF] font-bold text-lg">{service.subtitle}</p>
                 </CardHeader>
-              </Card>
-            ))}
-          </div>
-
-          <Card className="bg-slate-900/50 border-amber-900/20 mt-12">
-            <CardHeader>
-              <CardTitle className="text-2xl text-white">Our Commitment</CardTitle>
-            </CardHeader>
-            <CardContent className="text-slate-300 leading-relaxed">
-              <p className="mb-4">
-                We are committed to providing research that is independent, unbiased, and focused on investor interests. Our analysis is not influenced by brokerage relationships, corporate access, or third-party compensation.
-              </p>
-              <p>
-                Every research report undergoes rigorous internal review to ensure accuracy, completeness, and compliance with SEBI regulations.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-const ReportsPage = ({ navigate }) => {
-  const reports = [
-    {
-      title: 'Sample Equity Research Report',
-      type: 'Equity Research',
-      date: '15 March 2026',
-      description: 'Comprehensive fundamental analysis of large-cap equity with valuation, business quality assessment, and risk-reward framework.'
-    },
-    {
-      title: 'Sample Options Research Report',
-      type: 'Options Research',
-      date: '10 March 2026',
-      description: 'Strategic options analysis with volatility assessment, risk-defined trade structure, and position sizing guidelines.'
-    },
-    {
-      title: 'Sample Thematic Research Report',
-      type: 'Thematic Research',
-      date: '5 March 2026',
-      description: 'Sector-based thematic research covering industry trends, policy impacts, and investment opportunities within the theme.'
-    }
-  ]
-
-  return (
-    <div className="py-16">
-      <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl font-bold text-white mb-4">Research Reports</h1>
-          <p className="text-slate-300 mb-12 text-lg">
-            Sample research reports showcasing our analysis framework and methodology.
-          </p>
-
-          <div className="space-y-6 mb-12">
-            {reports.map((report, idx) => (
-              <Card key={idx} className="bg-slate-800/50 border-amber-900/20">
-                <CardHeader>
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <CardTitle className="text-xl text-white mb-2">{report.title}</CardTitle>
-                      <div className="flex items-center space-x-4 text-sm">
-                        <span className="text-amber-400">{report.type}</span>
-                        <span className="text-slate-500">•</span>
-                        <span className="text-slate-400">{report.date}</span>
-                      </div>
-                    </div>
-                    <FileText className="w-8 h-8 text-amber-500" />
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-slate-300 text-sm mb-4">{report.description}</p>
-                  <Button variant="outline" className="border-amber-600 text-amber-400 hover:bg-amber-900/20">
-                    View Sample Report
+                <CardContent className="relative">
+                  <p className="text-gray-400 leading-relaxed mb-6">{service.desc}</p>
+                  <Button className={`w-full bg-gradient-to-r ${service.gradient} hover:shadow-2xl text-white font-black py-6 rounded-lg transition-all transform hover:scale-105`}>
+                    Subscribe Now
+                    <ChevronRight className="ml-2 w-5 h-5" />
                   </Button>
                 </CardContent>
               </Card>
             ))}
           </div>
 
-          <Card className="bg-slate-900/50 border-amber-900/20">
-            <CardHeader>
-              <CardTitle className="text-2xl text-white">Mandatory Report Disclosures</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4 text-slate-300 text-sm">
-              <div>
-                <p className="text-amber-400 font-medium mb-1">Analyst Details</p>
-                <p>Name: Sahib Singh Hora</p>
-                <p>SEBI Registration: INH0000XXXXX</p>
-              </div>
-              <Separator className="bg-amber-900/20" />
-              <div>
-                <p className="text-amber-400 font-medium mb-1">Disclosure of Holdings</p>
-                <p>The analyst currently holds no positions in the securities covered in this report.</p>
-              </div>
-              <Separator className="bg-amber-900/20" />
-              <div>
-                <p className="text-amber-400 font-medium mb-1">Conflict of Interest Statement</p>
-                <p>The analyst has no known conflicts of interest with the companies covered in this report.</p>
-              </div>
-              <Separator className="bg-amber-900/20" />
-              <div>
-                <p className="text-amber-400 font-medium mb-1">Compensation Disclosure</p>
-                <p>The analyst receives no compensation from brokerages, corporate entities, or third parties related to the securities covered.</p>
-              </div>
-              <Separator className="bg-amber-900/20" />
-              <div>
-                <p className="text-amber-400 font-medium mb-1">Risk Disclaimer</p>
-                <p className="text-red-400">
-                  Investments in securities market are subject to market risks. Investors are advised to exercise independent judgment before taking any investment decision. Past performance is not indicative of future results.
-                </p>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-const FeesPage = ({ navigate }) => {
-  const plans = [
-    { duration: 'Monthly', price: '₹5,000 – ₹12,500' },
-    { duration: 'Quarterly', price: '₹15,000 – ₹35,000' },
-    { duration: 'Half-Yearly', price: '₹25,000 – ₹70,000' },
-    { duration: 'Yearly', price: '₹50,000 – ₹1,25,000' },
-    { duration: 'One-Time Research Report', price: '₹15,000' }
-  ]
-
-  return (
-    <div className="py-16">
-      <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl font-bold text-white mb-4">Fees & Subscription</h1>
-          <p className="text-slate-300 mb-12 text-lg">
-            Transparent pricing for our research services in compliance with SEBI regulations.
-          </p>
-
-          <Card className="bg-slate-800/50 border-amber-900/20 mb-8">
-            <CardHeader>
-              <CardTitle className="text-2xl text-white">Subscription Plans</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {plans.map((plan, idx) => (
-                  <div key={idx} className="flex items-center justify-between p-4 bg-slate-900/50 rounded-lg border border-amber-900/10">
-                    <span className="text-white font-medium">{plan.duration}</span>
-                    <span className="text-amber-400 font-bold text-lg">{plan.price}</span>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-slate-800/50 border-amber-900/20 mb-8">
-            <CardHeader>
-              <CardTitle className="text-xl text-white">Fee Structure Disclosure</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3 text-slate-300 text-sm">
-              <div className="flex items-start">
-                <CheckCircle className="w-5 h-5 text-amber-500 mr-3 flex-shrink-0 mt-0.5" />
-                <p>Fees charged strictly as per SEBI (Research Analyst) Regulations, 2014</p>
-              </div>
-              <div className="flex items-start">
-                <CheckCircle className="w-5 h-5 text-amber-500 mr-3 flex-shrink-0 mt-0.5" />
-                <p>No profit-sharing arrangements with clients</p>
-              </div>
-              <div className="flex items-start">
-                <CheckCircle className="w-5 h-5 text-amber-500 mr-3 flex-shrink-0 mt-0.5" />
-                <p>No brokerage income from client transactions</p>
-              </div>
-              <div className="flex items-start">
-                <CheckCircle className="w-5 h-5 text-amber-500 mr-3 flex-shrink-0 mt-0.5" />
-                <p>No referral commission or third-party compensation</p>
-              </div>
-              <div className="flex items-start">
-                <CheckCircle className="w-5 h-5 text-amber-500 mr-3 flex-shrink-0 mt-0.5" />
-                <p>Subscription fees are the sole source of revenue</p>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Alert className="bg-red-900/10 border-red-600/30 mb-8">
-            <AlertCircle className="h-5 w-5 text-red-400" />
-            <AlertDescription className="text-slate-300">
-              <span className="font-semibold text-red-400">Refund Policy:</span> No refunds will be provided once a subscription service is activated. Please review all terms carefully before subscribing.
-            </AlertDescription>
-          </Alert>
-
-          <div className="text-center">
-            <Button onClick={() => navigate('contact')} className="bg-amber-600 hover:bg-amber-700 text-white px-8">
-              Subscribe Now
-              <ChevronRight className="ml-2 w-4 h-4" />
-            </Button>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-const DisclosuresPage = ({ navigate }) => {
-  return (
-    <div className="py-16">
-      <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl font-bold text-white mb-4">Disclosures & Compliance</h1>
-          <p className="text-slate-300 mb-12 text-lg">
-            Complete regulatory disclosures as required under SEBI (Research Analyst) Regulations, 2014.
-          </p>
-
-          <div className="space-y-6">
-            <Card className="bg-slate-800/50 border-amber-900/20">
-              <CardHeader>
-                <CardTitle className="text-xl text-white">SEBI Registration Details</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2 text-slate-300 text-sm">
-                <p><span className="text-amber-400 font-medium">Registration Number:</span> INH0000XXXXX</p>
-                <p><span className="text-amber-400 font-medium">Registration Date:</span> 15 March 2026</p>
-                <p><span className="text-amber-400 font-medium">Valid Until:</span> Subject to renewal as per SEBI regulations</p>
-                <p><span className="text-amber-400 font-medium">Regulatory Authority:</span> Securities and Exchange Board of India (SEBI)</p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-slate-800/50 border-amber-900/20">
-              <CardHeader>
-                <CardTitle className="text-xl text-white">No Disciplinary History Declaration</CardTitle>
-              </CardHeader>
-              <CardContent className="text-slate-300 text-sm">
-                <p className="leading-relaxed">
-                  ALTITANS and its analyst, Sahib Singh Hora, have no history of disciplinary action, penalties, or adverse findings by SEBI or any other regulatory authority.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-slate-800/50 border-amber-900/20">
-              <CardHeader>
-                <CardTitle className="text-xl text-white">Conflict of Interest Policy</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3 text-slate-300 text-sm">
-                <p className="leading-relaxed">
-                  ALTITANS maintains strict independence in its research activities. The following disclosures apply:
-                </p>
-                <ul className="space-y-2 pl-4">
-                  <li>• No financial interest in securities covered in research reports</li>
-                  <li>• No compensation from companies covered in research</li>
-                  <li>• No brokerage or investment banking relationships</li>
-                  <li>• No business relationships that could influence research objectivity</li>
-                  <li>• Research fees are the sole source of compensation</li>
-                </ul>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-slate-800/50 border-amber-900/20">
-              <CardHeader>
-                <CardTitle className="text-xl text-white">No Guaranteed Returns Statement</CardTitle>
-              </CardHeader>
-              <CardContent className="text-slate-300 text-sm">
-                <p className="leading-relaxed">
-                  ALTITANS does not guarantee returns on any investment recommendations. Past performance of research recommendations is not indicative of future results. All investments carry risk, including potential loss of principal.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-slate-800/50 border-amber-900/20">
-              <CardHeader>
-                <CardTitle className="text-xl text-white">Risk Disclaimer</CardTitle>
-              </CardHeader>
-              <CardContent className="text-slate-300 text-sm">
-                <p className="leading-relaxed text-red-400">
-                  Investments in securities market are subject to market risks. Investors should read all research reports carefully and exercise independent judgment before taking any investment decision. ALTITANS is not liable for any losses incurred based on research recommendations.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-slate-800/50 border-amber-900/20">
-              <CardHeader>
-                <CardTitle className="text-xl text-white">Data Usage Disclaimer</CardTitle>
-              </CardHeader>
-              <CardContent className="text-slate-300 text-sm">
-                <p className="leading-relaxed">
-                  Research reports utilize publicly available information from company filings, stock exchanges, regulatory databases, and other public sources. While we strive for accuracy, we do not guarantee the completeness or accuracy of third-party data.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-slate-800/50 border-amber-900/20">
-              <CardHeader>
-                <CardTitle className="text-xl text-white">Standard Research Analyst Disclaimer</CardTitle>
-              </CardHeader>
-              <CardContent className="text-slate-300 text-sm leading-relaxed">
-                <p className="mb-3">
-                  This research report is for informational purposes only and does not constitute investment advice, an offer to sell, or a solicitation to buy securities.
-                </p>
-                <p className="mb-3">
-                  Investors should consult their financial advisors before making investment decisions. ALTITANS is not responsible for investment outcomes based on this research.
-                </p>
-                <p>
-                  All opinions and estimates are subject to change without notice. Research is based on information available at the time of publication.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-const GrievancePage = ({ navigate }) => {
-  return (
-    <div className="py-16">
-      <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl font-bold text-white mb-4">Grievance Redressal</h1>
-          <p className="text-slate-300 mb-12 text-lg">
-            We are committed to addressing client concerns promptly and professionally.
-          </p>
-
-          <Card className="bg-slate-800/50 border-amber-900/20 mb-8">
-            <CardHeader>
-              <CardTitle className="text-2xl text-white">How to File a Grievance</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4 text-slate-300">
-              <p className="leading-relaxed">
-                If you have any concerns, complaints, or grievances related to our services, please contact us through the following channel:
-              </p>
-              <div className="bg-slate-900/50 border border-amber-900/10 rounded-lg p-6">
-                <div className="flex items-center mb-4">
-                  <Mail className="w-6 h-6 text-amber-500 mr-3" />
-                  <div>
-                    <p className="text-sm text-amber-400">Grievance Email</p>
-                    <p className="font-medium text-white text-lg">sahib13singh13@gmail.com</p>
-                  </div>
-                </div>
-                <Separator className="bg-amber-900/20 mb-4" />
-                <div>
-                  <p className="text-sm text-amber-400 mb-2">Response Timeline</p>
-                  <p className="text-white">We will acknowledge and respond to your grievance within <span className="font-bold text-amber-400">7 working days</span>.</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-slate-800/50 border-amber-900/20 mb-8">
-            <CardHeader>
-              <CardTitle className="text-xl text-white">Grievance Resolution Process</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4 text-slate-300 text-sm">
-              <div className="flex items-start">
-                <div className="w-8 h-8 bg-amber-900/20 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
-                  <span className="text-amber-400 font-bold">1</span>
-                </div>
-                <div>
-                  <p className="font-medium text-white mb-1">Submit Your Grievance</p>
-                  <p>Send a detailed email to sahib13singh13@gmail.com with your concern.</p>
-                </div>
-              </div>
-              <div className="flex items-start">
-                <div className="w-8 h-8 bg-amber-900/20 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
-                  <span className="text-amber-400 font-bold">2</span>
-                </div>
-                <div>
-                  <p className="font-medium text-white mb-1">Acknowledgment</p>
-                  <p>You will receive an acknowledgment within 48 hours.</p>
-                </div>
-              </div>
-              <div className="flex items-start">
-                <div className="w-8 h-8 bg-amber-900/20 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
-                  <span className="text-amber-400 font-bold">3</span>
-                </div>
-                <div>
-                  <p className="font-medium text-white mb-1">Investigation & Resolution</p>
-                  <p>We will investigate the matter and provide a response within 7 working days.</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Alert className="bg-amber-900/10 border-amber-600/30">
-            <AlertCircle className="h-5 w-5 text-amber-500" />
-            <AlertDescription className="text-slate-300">
-              <span className="font-semibold text-amber-400">Escalation:</span> If your grievance is not resolved satisfactorily, you may escalate the complaint to SEBI through the SCORES (SEBI Complaints Redress System) portal at <span className="text-amber-400">scores.sebi.gov.in</span>
+          <Alert className="bg-amber-900/20 border-amber-600/50 backdrop-blur-xl">
+            <Lock className="h-5 w-5 text-amber-500" />
+            <AlertDescription className="text-gray-300">
+              <span className="font-bold text-amber-400">Risk Suitability Check:</span> All subscriptions require a brief risk assessment to ensure service alignment with your trading experience and capital allocation strategy.
             </AlertDescription>
           </Alert>
         </div>
@@ -964,130 +589,7 @@ const GrievancePage = ({ navigate }) => {
   )
 }
 
-const PrivacyPage = ({ navigate }) => {
-  return (
-    <div className="py-16">
-      <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl font-bold text-white mb-4">Privacy Policy</h1>
-          <p className="text-slate-300 mb-12 text-lg">
-            Last Updated: 15 March 2026
-          </p>
-
-          <div className="space-y-6">
-            <Card className="bg-slate-800/50 border-amber-900/20">
-              <CardHeader>
-                <CardTitle className="text-xl text-white">Information Collection</CardTitle>
-              </CardHeader>
-              <CardContent className="text-slate-300 text-sm leading-relaxed">
-                <p className="mb-3">
-                  ALTITANS collects personal information including name, email address, phone number, and other contact details when you:
-                </p>
-                <ul className="space-y-2 pl-4">
-                  <li>• Subscribe to our research services</li>
-                  <li>• Contact us through our website or email</li>
-                  <li>• Request information about our services</li>
-                  <li>• Engage with our research content</li>
-                </ul>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-slate-800/50 border-amber-900/20">
-              <CardHeader>
-                <CardTitle className="text-xl text-white">Usage of Information</CardTitle>
-              </CardHeader>
-              <CardContent className="text-slate-300 text-sm leading-relaxed">
-                <p className="mb-3">We use your information for the following purposes:</p>
-                <ul className="space-y-2 pl-4">
-                  <li>• Delivering research reports and services you have subscribed to</li>
-                  <li>• Responding to your inquiries and support requests</li>
-                  <li>• Sending service updates and important notifications</li>
-                  <li>• Maintaining records as required by SEBI regulations</li>
-                  <li>• Improving our services and user experience</li>
-                </ul>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-slate-800/50 border-amber-900/20">
-              <CardHeader>
-                <CardTitle className="text-xl text-white">Data Security</CardTitle>
-              </CardHeader>
-              <CardContent className="text-slate-300 text-sm leading-relaxed">
-                <p className="mb-3">
-                  We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction.
-                </p>
-                <p>
-                  Your data is stored securely and access is restricted to authorized personnel only. We regularly review our security practices to ensure data protection.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-slate-800/50 border-amber-900/20">
-              <CardHeader>
-                <CardTitle className="text-xl text-white">Third-Party Data Sharing</CardTitle>
-              </CardHeader>
-              <CardContent className="text-slate-300 text-sm leading-relaxed">
-                <p className="mb-3">
-                  <span className="font-semibold text-amber-400">We do not sell, rent, or trade your personal information to third parties.</span>
-                </p>
-                <p>
-                  Your information may be shared only in the following circumstances:
-                </p>
-                <ul className="space-y-2 pl-4 mt-3">
-                  <li>• With regulatory authorities when required by law</li>
-                  <li>• With service providers who assist in delivering our services (under strict confidentiality)</li>
-                  <li>• When you provide explicit consent</li>
-                </ul>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-slate-800/50 border-amber-900/20">
-              <CardHeader>
-                <CardTitle className="text-xl text-white">Data Retention</CardTitle>
-              </CardHeader>
-              <CardContent className="text-slate-300 text-sm leading-relaxed">
-                <p>
-                  We retain your personal information for as long as necessary to provide services and comply with SEBI regulations. Client records are maintained for a minimum of 5 years as required by regulatory guidelines.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-slate-800/50 border-amber-900/20">
-              <CardHeader>
-                <CardTitle className="text-xl text-white">Your Rights</CardTitle>
-              </CardHeader>
-              <CardContent className="text-slate-300 text-sm leading-relaxed">
-                <p className="mb-3">You have the right to:</p>
-                <ul className="space-y-2 pl-4">
-                  <li>• Access your personal information we hold</li>
-                  <li>• Request correction of inaccurate data</li>
-                  <li>• Request deletion of your data (subject to regulatory requirements)</li>
-                  <li>• Opt-out of non-essential communications</li>
-                  <li>• Withdraw consent where applicable</li>
-                </ul>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-slate-800/50 border-amber-900/20">
-              <CardHeader>
-                <CardTitle className="text-xl text-white">Contact for Privacy Concerns</CardTitle>
-              </CardHeader>
-              <CardContent className="text-slate-300 text-sm">
-                <p className="mb-4">For any privacy-related questions or concerns, please contact:</p>
-                <div className="bg-slate-900/50 border border-amber-900/10 rounded-lg p-4">
-                  <p className="text-amber-400 font-medium">Email: info@altitans.com</p>
-                  <p className="text-white mt-2">Phone: +91-9098887210</p>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-const ContactPage = ({ navigate }) => {
+const CompliancePage = ({ navigate }) => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
   const [status, setStatus] = useState({ type: '', message: '' })
   const [loading, setLoading] = useState(false)
@@ -1110,7 +612,7 @@ const ContactPage = ({ navigate }) => {
         setStatus({ type: 'success', message: data.message })
         setFormData({ name: '', email: '', message: '' })
       } else {
-        setStatus({ type: 'error', message: data.error || 'Failed to submit form' })
+        setStatus({ type: 'error', message: data.error || 'Failed to submit' })
       }
     } catch (error) {
       setStatus({ type: 'error', message: 'Network error. Please try again.' })
@@ -1120,124 +622,146 @@ const ContactPage = ({ navigate }) => {
   }
 
   return (
-    <div className="py-16">
+    <div className="py-20 min-h-screen">
       <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl font-bold text-white mb-4">Contact Us</h1>
-          <p className="text-slate-300 mb-12 text-lg">
-            Get in touch with us for inquiries about our research services.
+        <div className="max-w-5xl mx-auto">
+          <h1 className="text-5xl lg:text-6xl font-black text-white mb-6 text-center">
+            Compliance & <span className="text-[#2E5BFF]">Contact Hub</span>
+          </h1>
+          <p className="text-xl text-gray-400 text-center mb-16">
+            The Trust Vault: Regulatory Framework & Communication Channels
           </p>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div>
-              <Card className="bg-slate-800/50 border-amber-900/20 mb-6">
-                <CardHeader>
-                  <CardTitle className="text-xl text-white">Contact Information</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="flex items-start">
-                    <Mail className="w-5 h-5 text-amber-500 mr-3 mt-1 flex-shrink-0" />
-                    <div>
-                      <p className="text-sm text-amber-400">Email</p>
-                      <p className="text-white">info@altitans.com</p>
-                      <p className="text-slate-400 text-sm mt-1">For general inquiries</p>
-                    </div>
-                  </div>
-                  <Separator className="bg-amber-900/20" />
-                  <div className="flex items-start">
-                    <Mail className="w-5 h-5 text-amber-500 mr-3 mt-1 flex-shrink-0" />
-                    <div>
-                      <p className="text-sm text-amber-400">Grievance Email</p>
-                      <p className="text-white">sahib13singh13@gmail.com</p>
-                      <p className="text-slate-400 text-sm mt-1">For complaints and grievances</p>
-                    </div>
-                  </div>
-                  <Separator className="bg-amber-900/20" />
-                  <div className="flex items-start">
-                    <Phone className="w-5 h-5 text-amber-500 mr-3 mt-1 flex-shrink-0" />
-                    <div>
-                      <p className="text-sm text-amber-400">Phone</p>
-                      <p className="text-white">+91-9098887210</p>
-                      <p className="text-slate-400 text-sm mt-1">9 AM - 7 PM (Mon-Fri)</p>
-                    </div>
-                  </div>
-                  <Separator className="bg-amber-900/20" />
-                  <div className="flex items-start">
-                    <MapPin className="w-5 h-5 text-amber-500 mr-3 mt-1 flex-shrink-0" />
-                    <div>
-                      <p className="text-sm text-amber-400">Registered Office</p>
-                      <p className="text-white text-sm leading-relaxed">
-                        86/2 Opposite Ice Factory<br />
-                        Prem Nagar, Madan Mahal<br />
-                        Jabalpur, Madhya Pradesh<br />
-                        India – 482001
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <Card className="bg-gradient-to-br from-gray-900/90 to-gray-800/60 border-gray-700 backdrop-blur-xl">
+              <CardHeader>
+                <CardTitle className="text-3xl font-black text-white">Principal Officer</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4 text-gray-300">
+                <div>
+                  <p className="text-sm text-[#2E5BFF] font-bold mb-1">Name</p>
+                  <p className="font-bold text-white text-xl">Sahib Singh Hora</p>
+                </div>
+                <Separator className="bg-gray-700" />
+                <div>
+                  <p className="text-sm text-[#2E5BFF] font-bold mb-1">SEBI Registration</p>
+                  <p className="font-bold text-white">INH0000XXXXX</p>
+                </div>
+                <Separator className="bg-gray-700" />
+                <div>
+                  <p className="text-sm text-[#2E5BFF] font-bold mb-1">Registration Date</p>
+                  <p className="font-bold text-white">15 March 2026</p>
+                </div>
+              </CardContent>
+            </Card>
 
-            <div>
-              <Card className="bg-slate-800/50 border-amber-900/20">
-                <CardHeader>
-                  <CardTitle className="text-xl text-white">Send us a Message</CardTitle>
-                  <CardDescription className="text-slate-400">We'll respond within 7 working days</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <form onSubmit={handleSubmit} className="space-y-4">
-                    <div>
-                      <label className="text-sm text-slate-300 mb-2 block">Name *</label>
-                      <Input
-                        value={formData.name}
-                        onChange={(e) => setFormData({...formData, name: e.target.value})}
-                        className="bg-slate-900/50 border-amber-900/20 text-white"
-                        required
-                        disabled={loading}
-                      />
-                    </div>
-                    <div>
-                      <label className="text-sm text-slate-300 mb-2 block">Email *</label>
-                      <Input
-                        type="email"
-                        value={formData.email}
-                        onChange={(e) => setFormData({...formData, email: e.target.value})}
-                        className="bg-slate-900/50 border-amber-900/20 text-white"
-                        required
-                        disabled={loading}
-                      />
-                    </div>
-                    <div>
-                      <label className="text-sm text-slate-300 mb-2 block">Message *</label>
-                      <Textarea
-                        value={formData.message}
-                        onChange={(e) => setFormData({...formData, message: e.target.value})}
-                        className="bg-slate-900/50 border-amber-900/20 text-white min-h-[120px]"
-                        required
-                        disabled={loading}
-                      />
-                    </div>
-
-                    {status.message && (
-                      <Alert className={status.type === 'success' ? 'bg-green-900/10 border-green-600/30' : 'bg-red-900/10 border-red-600/30'}>
-                        <AlertDescription className={status.type === 'success' ? 'text-green-400' : 'text-red-400'}>
-                          {status.message}
-                        </AlertDescription>
-                      </Alert>
-                    )}
-
-                    <Button 
-                      type="submit" 
-                      className="w-full bg-amber-600 hover:bg-amber-700 text-white"
-                      disabled={loading}
-                    >
-                      {loading ? 'Submitting...' : 'Send Message'}
-                    </Button>
-                  </form>
-                </CardContent>
-              </Card>
-            </div>
+            <Card className="bg-gradient-to-br from-gray-900/90 to-gray-800/60 border-gray-700 backdrop-blur-xl">
+              <CardHeader>
+                <CardTitle className="text-3xl font-black text-white">Registered Office</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4 text-gray-300">
+                <div className="flex items-start">
+                  <MapPin className="w-5 h-5 text-[#2E5BFF] mr-3 mt-1 flex-shrink-0" />
+                  <div>
+                    <p>86/2 Opposite Ice Factory</p>
+                    <p>Prem Nagar, Madan Mahal</p>
+                    <p>Jabalpur, Madhya Pradesh</p>
+                    <p className="font-bold text-white">India – 482001</p>
+                  </div>
+                </div>
+                <Separator className="bg-gray-700" />
+                <div className="flex items-start">
+                  <Mail className="w-5 h-5 text-[#2E5BFF] mr-3 mt-1 flex-shrink-0" />
+                  <div>
+                    <p className="text-sm text-[#2E5BFF] font-bold">Email</p>
+                    <p className="font-bold text-white">info@altitans.com</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </div>
+
+          <Card className="bg-gradient-to-br from-gray-900/90 to-gray-800/60 border-gray-700 backdrop-blur-xl mb-12">
+            <CardHeader>
+              <CardTitle className="text-3xl font-black text-white">Legal Framework</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4 text-gray-400">
+              <div className="flex items-start">
+                <CheckCircle className="w-5 h-5 text-[#00C805] mr-3 mt-1 flex-shrink-0" />
+                <p>Grievance Redressal: Response within 7 working days via info@altitans.com</p>
+              </div>
+              <div className="flex items-start">
+                <CheckCircle className="w-5 h-5 text-[#00C805] mr-3 mt-1 flex-shrink-0" />
+                <p>SEBI SCORES Portal: Escalation mechanism for unresolved complaints</p>
+              </div>
+              <div className="flex items-start">
+                <CheckCircle className="w-5 h-5 text-[#00C805] mr-3 mt-1 flex-shrink-0" />
+                <p>Mandatory Investor Charter: Full compliance with SEBI (Research Analyst) Regulations, 2014</p>
+              </div>
+              <div className="flex items-start">
+                <CheckCircle className="w-5 h-5 text-[#00C805] mr-3 mt-1 flex-shrink-0" />
+                <p>Risk Disclaimer: Investments in securities market are subject to market risks. Past performance is not indicative of future results.</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-gradient-to-br from-[#2E5BFF]/10 to-[#00C805]/10 border-[#2E5BFF] backdrop-blur-xl">
+            <CardHeader>
+              <CardTitle className="text-3xl font-black text-white">Get in Touch</CardTitle>
+              <CardDescription className="text-gray-400">Send us a message. We respond within 24 hours.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <label className="text-sm text-gray-400 mb-2 block font-bold">Name *</label>
+                  <Input
+                    value={formData.name}
+                    onChange={(e) => setFormData({...formData, name: e.target.value})}
+                    className="bg-gray-900/50 border-gray-700 text-white"
+                    required
+                    disabled={loading}
+                  />
+                </div>
+                <div>
+                  <label className="text-sm text-gray-400 mb-2 block font-bold">Email *</label>
+                  <Input
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) => setFormData({...formData, email: e.target.value})}
+                    className="bg-gray-900/50 border-gray-700 text-white"
+                    required
+                    disabled={loading}
+                  />
+                </div>
+                <div>
+                  <label className="text-sm text-gray-400 mb-2 block font-bold">Message *</label>
+                  <Textarea
+                    value={formData.message}
+                    onChange={(e) => setFormData({...formData, message: e.target.value})}
+                    className="bg-gray-900/50 border-gray-700 text-white min-h-[120px]"
+                    required
+                    disabled={loading}
+                  />
+                </div>
+
+                {status.message && (
+                  <Alert className={status.type === 'success' ? 'bg-green-900/20 border-green-600/50' : 'bg-red-900/20 border-red-600/50'}>
+                    <AlertDescription className={status.type === 'success' ? 'text-green-400' : 'text-red-400'}>
+                      {status.message}
+                    </AlertDescription>
+                  </Alert>
+                )}
+
+                <Button 
+                  type="submit" 
+                  className="w-full bg-[#00C805] hover:bg-[#00b004] text-black font-black py-6 rounded-lg shadow-lg shadow-green-500/30"
+                  disabled={loading}
+                >
+                  {loading ? 'Sending...' : 'Send Message'}
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </div>

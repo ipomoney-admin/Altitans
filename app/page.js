@@ -338,16 +338,16 @@ const HomePage = ({ navigate }) => {
 
 const AboutPage = ({ navigate }) => {
   return (
-    <div className="py-16">
+    <div className="py-16 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 min-h-screen">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl font-bold text-white mb-8">About ALTITANS</h1>
+          <h1 className="text-5xl font-bold text-slate-900 mb-8">About ALTITANS</h1>
           
-          <Card className="bg-slate-800/50 border-amber-900/20 mb-8">
+          <Card className="bg-white border-indigo-100 shadow-lg mb-8">
             <CardHeader>
-              <CardTitle className="text-2xl text-white">Company Information</CardTitle>
+              <CardTitle className="text-3xl text-slate-900">Company Information</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4 text-slate-300">
+            <CardContent className="space-y-4 text-slate-700">
               <div>
                 <p className="text-sm text-amber-400 mb-1">Full Name</p>
                 <p className="font-medium text-white">Sahib Singh Hora</p>

@@ -205,23 +205,28 @@ const HomePage = ({ navigate }) => {
     <div>
       {/* Hero Section */}
       <section className="relative py-20 lg:py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-amber-900/10 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-indigo-100 via-purple-50 to-pink-50"></div>
+        <div className="absolute inset-0 opacity-30">
+          <div className="absolute top-20 left-10 w-72 h-72 bg-indigo-300 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
+          <div className="absolute top-40 right-10 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
+          <div className="absolute bottom-20 left-1/2 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
+        </div>
         <div className="container mx-auto px-4 relative">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-block px-4 py-2 bg-amber-900/20 border border-amber-600/30 rounded-full mb-6">
-              <span className="text-amber-400 text-sm font-medium">SEBI Registered Research Analyst</span>
+            <div className="inline-block px-6 py-2 bg-white/80 backdrop-blur-sm border border-indigo-200 rounded-full mb-6 shadow-sm">
+              <span className="text-indigo-700 text-sm font-semibold">SEBI Registered Research Analyst</span>
             </div>
-            <h1 className="text-4xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+            <h1 className="text-5xl lg:text-7xl font-bold text-slate-900 mb-6 leading-tight">
               Independent Research.<br />
-              <span className="text-amber-400">Structured Risk Framework.</span>
+              <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">Structured Risk Framework.</span>
             </h1>
-            <p className="text-xl text-slate-300 mb-8 leading-relaxed">
+            <p className="text-xl text-slate-600 mb-8 leading-relaxed max-w-3xl mx-auto">
               Equity, Options and Thematic Research built on disciplined analysis and regulatory compliance.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
                 onClick={() => navigate('services')}
-                className="bg-amber-600 hover:bg-amber-700 text-white px-8 py-6 text-lg"
+                className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white px-8 py-6 text-lg shadow-lg shadow-indigo-200 hover:shadow-xl transition-all"
               >
                 Explore Services
                 <ChevronRight className="ml-2 w-5 h-5" />
@@ -229,7 +234,7 @@ const HomePage = ({ navigate }) => {
               <Button 
                 onClick={() => navigate('contact')}
                 variant="outline"
-                className="border-amber-600 text-amber-400 hover:bg-amber-900/20 px-8 py-6 text-lg"
+                className="border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-50 px-8 py-6 text-lg font-semibold"
               >
                 Get in Touch
               </Button>
@@ -239,19 +244,19 @@ const HomePage = ({ navigate }) => {
       </section>
 
       {/* About Snapshot */}
-      <section className="py-16 bg-slate-900/50">
+      <section className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-white mb-6 text-center">About ALTITANS</h2>
-            <div className="bg-slate-800/50 border border-amber-900/20 rounded-xl p-8">
-              <p className="text-slate-300 leading-relaxed mb-4">
-                ALTITANS is a SEBI Registered Research Analyst (Registration No: INH0000XXXXX) founded by <span className="text-amber-400 font-medium">Sahib Singh Hora</span>. We provide independent research and analysis on equity markets, options strategies, and thematic investment opportunities.
+            <h2 className="text-4xl font-bold text-slate-900 mb-6 text-center">About ALTITANS</h2>
+            <div className="bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100 rounded-2xl p-8 shadow-lg">
+              <p className="text-slate-700 leading-relaxed mb-4 text-lg">
+                ALTITANS is a SEBI Registered Research Analyst (Registration No: INH0000XXXXX) founded by <span className="text-indigo-600 font-semibold">Sahib Singh Hora</span>. We provide independent research and analysis on equity markets, options strategies, and thematic investment opportunities.
               </p>
-              <p className="text-slate-300 leading-relaxed">
+              <p className="text-slate-700 leading-relaxed text-lg">
                 Our research is built on a foundation of disciplined analysis, structured risk management, and strict adherence to regulatory compliance under SEBI (Research Analyst) Regulations, 2014.
               </p>
               <div className="mt-6">
-                <Button onClick={() => navigate('about')} variant="outline" className="border-amber-600 text-amber-400 hover:bg-amber-900/20">
+                <Button onClick={() => navigate('about')} variant="outline" className="border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-50 font-semibold">
                   Learn More About Us
                   <ChevronRight className="ml-2 w-4 h-4" />
                 </Button>
@@ -262,31 +267,36 @@ const HomePage = ({ navigate }) => {
       </section>
 
       {/* Services Overview */}
-      <section className="py-16">
+      <section className="py-16 bg-gradient-to-br from-blue-50 to-indigo-50">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-white mb-12 text-center">Our Services</h2>
+          <h2 className="text-4xl font-bold text-slate-900 mb-4 text-center">Our Services</h2>
+          <p className="text-slate-600 text-center mb-12 max-w-2xl mx-auto">
+            Comprehensive research services across equity markets, options strategies, and thematic opportunities
+          </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {[
-              { icon: TrendingUp, title: 'Equity Research', desc: 'Large Cap equity analysis with fundamental and technical insights' },
-              { icon: FileText, title: 'Mid & Small Cap', desc: 'Research coverage on emerging market opportunities' },
-              { icon: Shield, title: 'Options Research', desc: 'Strategic options analysis and risk-defined strategies' },
-              { icon: TrendingUp, title: 'Model Portfolio', desc: 'Structured portfolio recommendations based on research' },
-              { icon: FileText, title: 'Technical Research', desc: 'Chart-based analysis and technical indicators' },
-              { icon: Shield, title: 'Thematic Research', desc: 'Sector and theme-based investment research' }
+              { icon: TrendingUp, title: 'Equity Research', desc: 'Large Cap equity analysis with fundamental and technical insights', gradient: 'from-blue-500 to-cyan-500' },
+              { icon: FileText, title: 'Mid & Small Cap', desc: 'Research coverage on emerging market opportunities', gradient: 'from-indigo-500 to-purple-500' },
+              { icon: Shield, title: 'Options Research', desc: 'Strategic options analysis and risk-defined strategies', gradient: 'from-purple-500 to-pink-500' },
+              { icon: TrendingUp, title: 'Model Portfolio', desc: 'Structured portfolio recommendations based on research', gradient: 'from-pink-500 to-rose-500' },
+              { icon: FileText, title: 'Technical Research', desc: 'Chart-based analysis and technical indicators', gradient: 'from-rose-500 to-orange-500' },
+              { icon: Shield, title: 'Thematic Research', desc: 'Sector and theme-based investment research', gradient: 'from-orange-500 to-amber-500' }
             ].map((service, idx) => (
-              <Card key={idx} className="bg-slate-800/50 border-amber-900/20 hover:border-amber-600/50 transition-all">
+              <Card key={idx} className="bg-white border-indigo-100 hover:border-indigo-300 hover:shadow-xl transition-all group">
                 <CardHeader>
-                  <service.icon className="w-10 h-10 text-amber-500 mb-4" />
-                  <CardTitle className="text-white">{service.title}</CardTitle>
+                  <div className={`w-14 h-14 bg-gradient-to-br ${service.gradient} rounded-xl flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition-transform`}>
+                    <service.icon className="w-7 h-7 text-white" />
+                  </div>
+                  <CardTitle className="text-slate-900 text-xl">{service.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-slate-400 text-sm">{service.desc}</p>
+                  <p className="text-slate-600 text-sm leading-relaxed">{service.desc}</p>
                 </CardContent>
               </Card>
             ))}
           </div>
           <div className="text-center mt-8">
-            <Button onClick={() => navigate('services')} className="bg-amber-600 hover:bg-amber-700 text-white">
+            <Button onClick={() => navigate('services')} className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white shadow-lg">
               View All Services
               <ChevronRight className="ml-2 w-4 h-4" />
             </Button>
@@ -295,13 +305,13 @@ const HomePage = ({ navigate }) => {
       </section>
 
       {/* Compliance Notice */}
-      <section className="py-16 bg-slate-900/50">
+      <section className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <Alert className="bg-amber-900/10 border-amber-600/30">
-              <AlertCircle className="h-5 w-5 text-amber-500" />
-              <AlertDescription className="text-slate-300">
-                <span className="font-semibold text-amber-400">Important Compliance Notice:</span> Services provided by ALTITANS are limited to research and recommendations in compliance with SEBI (Research Analyst) Regulations, 2014. We do not provide portfolio management services, investment advisory services, or execution services. All research is for informational purposes only.
+            <Alert className="bg-amber-50 border-2 border-amber-200 shadow-md">
+              <AlertCircle className="h-5 w-5 text-amber-600" />
+              <AlertDescription className="text-slate-700 leading-relaxed">
+                <span className="font-bold text-amber-700">Important Compliance Notice:</span> Services provided by ALTITANS are limited to research and recommendations in compliance with SEBI (Research Analyst) Regulations, 2014. We do not provide portfolio management services, investment advisory services, or execution services. All research is for informational purposes only.
               </AlertDescription>
             </Alert>
           </div>
@@ -309,14 +319,14 @@ const HomePage = ({ navigate }) => {
       </section>
 
       {/* Risk Disclaimer */}
-      <section className="py-16">
+      <section className="py-16 bg-gradient-to-br from-red-50 to-pink-50">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto bg-red-900/10 border border-red-600/30 rounded-xl p-8">
-            <h3 className="text-xl font-bold text-red-400 mb-4 flex items-center">
-              <AlertCircle className="w-6 h-6 mr-2" />
+          <div className="max-w-4xl mx-auto bg-white border-2 border-red-200 rounded-2xl p-8 shadow-lg">
+            <h3 className="text-2xl font-bold text-red-600 mb-4 flex items-center">
+              <AlertCircle className="w-7 h-7 mr-3" />
               Risk Disclaimer
             </h3>
-            <p className="text-slate-300 text-sm leading-relaxed">
+            <p className="text-slate-700 text-base leading-relaxed">
               Investments in securities market are subject to market risks. Past performance is not indicative of future results. Investors are advised to read all research reports carefully and exercise independent judgment before taking any investment decision. ALTITANS does not guarantee returns and is not liable for any losses incurred based on our research.
             </p>
           </div>

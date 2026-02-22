@@ -1,104 +1,119 @@
-import { MongoClient } from 'mongodb'
-import { v4 as uuidv4 } from 'uuid'
-import { NextResponse } from 'next/server'
+import { MongoClient } from 'mongodb';
+import { NextResponse } from 'next/server';
+import { v4 as uuidv4 } from 'uuid';
 
-// MongoDB connection
-let client
-let db
+const uri = process.env.MONGO_URL;
+const dbName = process.env.DB_NAME || 'altitans_db';
 
-async function connectToMongo() {
-  if (!client) {
-    client = new MongoClient(process.env.MONGO_URL)
-    await client.connect()
-    db = client.db(process.env.DB_NAME)
+let cachedClient = null;
+
+async function connectToDatabase() {
+  if (cachedClient) {
+    return cachedClient;
   }
-  return db
+
+  const client = new MongoClient(uri);
+  await client.connect();
+  cachedClient = client;
+  return client;
 }
 
-// Helper function to handle CORS
-function handleCORS(response) {
-  response.headers.set('Access-Control-Allow-Origin', process.env.CORS_ORIGINS || '*')
-  response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS')
-  response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization')
-  response.headers.set('Access-Control-Allow-Credentials', 'true')
-  return response
-}
-
-// OPTIONS handler for CORS
-export async function OPTIONS() {
-  return handleCORS(new NextResponse(null, { status: 200 }))
-}
-
-// Route handler function
-async function handleRoute(request, { params }) {
-  const { path = [] } = params
-  const route = `/${path.join('/')}`
-  const method = request.method
+export async function GET(request, { params }) {
+  const path = params?.path?.join('/') || '';
 
   try {
-    const db = await connectToMongo()
-
-    // Root endpoint - GET /api/root (since /api/ is not accessible with catch-all)
-    if (route === '/root' && method === 'GET') {
-      return handleCORS(NextResponse.json({ message: "Hello World" }))
-    }
-    // Root endpoint - GET /api/root (since /api/ is not accessible with catch-all)
-    if (route === '/' && method === 'GET') {
-      return handleCORS(NextResponse.json({ message: "Hello World" }))
+    // Root endpoint
+    if (!path) {
+      return NextResponse.json({ 
+        message: 'ALTITANS API - SEBI Registered Research Analyst',
+        status: 'active' 
+      });
     }
 
-    // Status endpoints - POST /api/status
-    if (route === '/status' && method === 'POST') {
-      const body = await request.json()
-      
-      if (!body.client_name) {
-        return handleCORS(NextResponse.json(
-          { error: "client_name is required" }, 
-          { status: 400 }
-        ))
-      }
-
-      const statusObj = {
-        id: uuidv4(),
-        client_name: body.client_name,
-        timestamp: new Date()
-      }
-
-      await db.collection('status_checks').insertOne(statusObj)
-      return handleCORS(NextResponse.json(statusObj))
-    }
-
-    // Status endpoints - GET /api/status
-    if (route === '/status' && method === 'GET') {
-      const statusChecks = await db.collection('status_checks')
+    // Get contact submissions
+    if (path === 'contact') {
+      const client = await connectToDatabase();
+      const db = client.db(dbName);
+      const submissions = await db.collection('contact_submissions')
         .find({})
-        .limit(1000)
-        .toArray()
+        .sort({ createdAt: -1 })
+        .limit(50)
+        .toArray();
 
-      // Remove MongoDB's _id field from response
-      const cleanedStatusChecks = statusChecks.map(({ _id, ...rest }) => rest)
-      
-      return handleCORS(NextResponse.json(cleanedStatusChecks))
+      return NextResponse.json({ 
+        success: true, 
+        data: submissions 
+      });
     }
 
-    // Route not found
-    return handleCORS(NextResponse.json(
-      { error: `Route ${route} not found` }, 
-      { status: 404 }
-    ))
+    return NextResponse.json({ 
+      error: 'Endpoint not found' 
+    }, { status: 404 });
 
   } catch (error) {
-    console.error('API Error:', error)
-    return handleCORS(NextResponse.json(
-      { error: "Internal server error" }, 
-      { status: 500 }
-    ))
+    console.error('API Error:', error);
+    return NextResponse.json({ 
+      error: 'Internal server error',
+      message: error.message 
+    }, { status: 500 });
   }
 }
 
-// Export all HTTP methods
-export const GET = handleRoute
-export const POST = handleRoute
-export const PUT = handleRoute
-export const DELETE = handleRoute
-export const PATCH = handleRoute
+export async function POST(request, { params }) {
+  const path = params?.path?.join('/') || '';
+
+  try {
+    // Contact form submission
+    if (path === 'contact') {
+      const body = await request.json();
+      const { name, email, message } = body;
+
+      // Validation
+      if (!name || !email || !message) {
+        return NextResponse.json({ 
+          error: 'Missing required fields',
+          message: 'Name, email, and message are required' 
+        }, { status: 400 });
+      }
+
+      // Email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        return NextResponse.json({ 
+          error: 'Invalid email format' 
+        }, { status: 400 });
+      }
+
+      const client = await connectToDatabase();
+      const db = client.db(dbName);
+
+      const submission = {
+        id: uuidv4(),
+        name: name.trim(),
+        email: email.trim().toLowerCase(),
+        message: message.trim(),
+        status: 'pending',
+        createdAt: new Date().toISOString()
+      };
+
+      await db.collection('contact_submissions').insertOne(submission);
+
+      return NextResponse.json({ 
+        success: true,
+        message: 'Thank you for your inquiry. We will respond within 7 working days.',
+        submissionId: submission.id
+      }, { status: 201 });
+    }
+
+    return NextResponse.json({ 
+      error: 'Endpoint not found' 
+    }, { status: 404 });
+
+  } catch (error) {
+    console.error('API Error:', error);
+    return NextResponse.json({ 
+      error: 'Internal server error',
+      message: error.message 
+    }, { status: 500 });
+  }
+}

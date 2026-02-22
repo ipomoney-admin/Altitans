@@ -80,14 +80,6 @@ code {
         transform: rotate(360deg);
     }
 }
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-
 
 @layer base {
   :root {
@@ -160,8 +152,6 @@ code {
         --sidebar-ring: 217.2 91.2% 59.8%;
     }
 }
-
-
 
 @layer base {
   * {
